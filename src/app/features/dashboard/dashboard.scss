@@ -1,0 +1,141 @@
+.dashboard-container {
+  padding: 32px 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+
+  h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .subtitle {
+    color: #666;
+    margin-top: 4px;
+  }
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.kpi-card {
+  border-radius: 8px;
+
+  .kpi-value {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 8px 0 4px 0;
+  }
+
+  .kpi-subtext {
+    font-size: 0.85rem;
+    color: #777;
+  }
+
+  &.alert-border {
+    border-left: 4px solid #d32f2f;
+  }
+
+  .alert-text {
+    color: #d32f2f;
+  }
+}
+
+.obras-section {
+  h2 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+  }
+}
+
+.obras-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 24px;
+}
+
+.obra-card {
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  .status-badge-row {
+    margin: 12px 0;
+  }
+
+  .chip-andamento {
+    background-color: #e3f2fd !important;
+    color: #1976d2 !important;
+  }
+
+  .chip-atrasada {
+    background-color: #ffebee !important;
+    color: #c62828 !important;
+  }
+
+  .chip-concluida {
+    background-color: #e8f5e9 !important;
+    color: #2e7d32 !important;
+  }
+
+  .finance-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+
+    small {
+      color: #666;
+      font-size: 0.8rem;
+    }
+
+    p {
+      margin: 2px 0 0 0;
+      font-weight: 600;
+    }
+  }
+
+  .progress-box {
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+  }
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 64px 16px;
+  background: #f9f9f9;
+  border-radius: 8px;
+
+  mat-icon {
+    font-size: 56px;
+    width: 56px;
+    height: 56px;
+    color: #aaa;
+  }
+
+  h3 {
+    margin: 12px 0 4px 0;
+  }
+
+  p {
+    color: #666;
+  }
+}

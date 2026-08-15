@@ -1,0 +1,86 @@
+<div class="form-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Cadastrar Nova Obra</mat-card-title>
+      <mat-card-subtitle>
+        Preencha os dados do projeto para incluir no painel SaaS
+      </mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="salvar()" class="form-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Nome da Obra</mat-label>
+          <input matInput formControlName="nome" placeholder="Ex: Edifício Horizonte" />
+          @if (form.controls.nome.hasError('required')) {
+          <mat-error>Nome é obrigatório</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Cliente</mat-label>
+          <input matInput formControlName="cliente" placeholder="Ex: Construtora Alfa" />
+          @if (form.controls.cliente.hasError('required')) {
+          <mat-error>Cliente é obrigatório</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Engenheiro Responsável</mat-label>
+          <input
+            matInput
+            formControlName="engenheiroResponsavel"
+            placeholder="Ex: Eng. Carlos Santos"
+          />
+          @if (form.controls.engenheiroResponsavel.hasError('required')) {
+          <mat-error>Responsável é obrigatório</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="status">
+            <mat-option value="em_andamento">Em Andamento</mat-option>
+            <mat-option value="atrasada">Atrasada</mat-option>
+            <mat-option value="concluida">Concluída</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Orçamento Total (R$)</mat-label>
+          <input matInput type="number" formControlName="orcamentoTotal" />
+          @if (form.controls.orcamentoTotal.hasError('min')) {
+          <mat-error>Orçamento deve ser maior que zero</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Gastos Atuais (R$)</mat-label>
+          <input matInput type="number" formControlName="gastosAtuais" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Progresso (%)</mat-label>
+          <input matInput type="number" formControlName="progresso" min="0" max="100" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Data de Início</mat-label>
+          <input matInput type="date" formControlName="dataInicio" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Previsão de Entrega</mat-label>
+          <input matInput type="date" formControlName="previsaoEntrega" />
+        </mat-form-field>
+
+        <div class="form-actions">
+          <button mat-button type="button" routerLink="/">Cancelar</button>
+          <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid">
+            Salvar Obra
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

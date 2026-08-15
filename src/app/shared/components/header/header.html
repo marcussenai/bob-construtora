@@ -1,0 +1,21 @@
+<mat-toolbar color="primary" class="app-toolbar">
+  <div class="brand" routerLink="/">
+    <mat-icon>construction</mat-icon>
+    <span>Bob Construtora</span>
+  </div>
+
+  <div class="user-selector-area">
+    <mat-icon>{{ authService.usuarioAtual().avatar }}</mat-icon>
+    <mat-form-field appearance="outline" class="profile-select">
+      <mat-label>Perfil de Acesso</mat-label>
+      <mat-select
+        [value]="authService.usuarioAtual().id"
+        (selectionChange)="authService.alternarPerfil($event.value)"
+      >
+        @for (usuario of authService.usuariosDisponiveis; track usuario.id) {
+        <mat-option [value]="usuario.id">{{ usuario.nome }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+</mat-toolbar>

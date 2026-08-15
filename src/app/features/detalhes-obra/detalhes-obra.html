@@ -1,0 +1,124 @@
+<div class="details-container">
+  <button mat-button routerLink="/">
+    <mat-icon>arrow_back</mat-icon>
+    Voltar ao Painel
+  </button>
+
+  @if (obra(); as item) {
+  <header class="details-header">
+    <div>
+      <h1>{{ item.nome }}</h1>
+      <p class="subtitle">
+        Cliente: {{ item.cliente }} | Responsável: {{ item.engenheiroResponsavel }}
+      </p>
+    </div>
+
+    <div class="header-actions">
+      @if (item.status === 'em_andamento') {
+      <mat-chip class="chip-andamento">Em Andamento</mat-chip>
+      } @else if (item.status === 'atrasada') {
+      <mat-chip class="chip-atrasada">Atrasada</mat-chip>
+      } @else {
+      <mat-chip class="chip-concluida">Concluída</mat-chip>
+      } @if (authService.podeCadastrarObra()) {
+      <button mat-stroked-button color="primary" (click)="alternarModoEdicao()">
+        <mat-icon>{{ editando() ? 'close' : 'edit' }}</mat-icon>
+        {{ editando() ? 'Cancelar' : 'Atualizar Situação' }}
+      </button>
+      }
+    </div>
+  </header>
+
+  @if (editando()) {
+  <mat-card class="edit-card">
+    <mat-card-header>
+      <mat-card-title>Atualizar Status e Gastos</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="salvarAtualizacao()" class="edit-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Gasto Atual Executado (R$)</mat-label>
+          <input matInput type="number" formControlName="gastosAtuais" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Progresso Físico (%)</mat-label>
+          <input matInput type="number" formControlName="progresso" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Status Atual</mat-label>
+          <mat-select formControlName="status">
+            <mat-option value="em_andamento">Em Andamento</mat-option>
+            <mat-option value="atrasada">Atrasada</mat-option>
+            <mat-option value="concluida">Concluída</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid">
+          Salvar Alterações
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+  }
+
+  <div class="details-grid">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Consumo Orçamentário</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="metric-body">
+        <div class="metric-row">
+          <span>Orçamento Total:</span>
+          <strong>{{ item.orcamentoTotal | currency:'BRL' }}</strong>
+        </div>
+        <div class="metric-row">
+          <span>Gasto Atual:</span>
+          <strong>{{ item.gastosAtuais | currency:'BRL' }}</strong>
+        </div>
+        <div class="progress-box">
+          <div class="progress-label">
+            <span>% do Orçamento Utilizado</span>
+            <strong [class.danger]="percentualOrcamentoUsado() > 1">
+              {{ percentualOrcamentoUsado() | percent:'1.1-1' }}
+            </strong>
+          </div>
+          <mat-progress-bar
+            mode="determinate"
+            [color]="percentualOrcamentoUsado() > 1 ? 'warn' : 'primary'"
+            [value]="percentualOrcamentoUsado() * 100"
+          ></mat-progress-bar>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Controle de Prazos</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="metric-body">
+        <div class="metric-row">
+          <span>Data da Entrega:</span>
+          <strong>{{ item.previsaoEntrega | date:'dd/MM/yyyy' }}</strong>
+        </div>
+        <div class="metric-row highlight">
+          <span>Tempo Restante:</span>
+          <strong [class.danger]="diasRestantes() < 0">
+            @if (diasRestantes() > 0) { {{ diasRestantes() }} dia(s) restantes } @else if
+            (diasRestantes() === 0) { Prazo encerra HOJE! } @else { Atrasado há {{ diasRestantes() *
+            -1 }} dia(s) }
+          </strong>
+        </div>
+        <div class="progress-box">
+          <div class="progress-label">
+            <span>Progresso Físico</span>
+            <strong>{{ (item.progresso / 100) | percent }}</strong>
+          </div>
+          <mat-progress-bar mode="determinate" [value]="item.progresso"></mat-progress-bar>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+  }
+</div>

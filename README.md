@@ -1,59 +1,32 @@
-# BobConstrutora
+# 🏗️ Bob Construtora - SaaS de Gestão de Obras
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.3.
+Aplicação web completa baseada no modelo **SaaS (Software as a Service)** para acompanhamento e controle de projetos na construção civil. Desenvolvido para a **Avaliação Parcial 2 - Desenvolvimento Web**.
 
-## Development server
+---
 
-To start a local development server, run:
+## 📌 Funcionalidades do SaaS
 
-```bash
-ng serve
-```
+- 👥 **Diferentes Perfis de Acesso:** Alternância em tempo real entre *Administrador*, *Engenheiro* e *Cliente/Investidor*, adaptando as permissões de criação e exclusão.
+- 📊 **Dashboard & Indicadores (KPIs):** Apresentação reativa de orçamento total alocado, custos executados e número de obras em atraso.
+- 🏗️ **Gestão de Projetos:** Listagem, filtro e acompanhamento do progresso físico/financeiro.
+- 📝 **Formulários Reativos:** Cadastro de novas obras validando prazos, orçamentos e responsáveis.
+- 💾 **Persistência Local:** Atualização em tempo real mantendo o estado através do `localStorage`.
+- 🧪 **Testes Unitários:** Cobertura de testes automatizados para serviços e componentes centrais.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## 🛠️ Tecnologias Utilizadas
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- **Angular 22** (Standalone Components, Signals & Control Flow Native)
+- **Angular Material** (Interface gráfica acessível e moderna)
+- **TypeScript & SCSS**
+- **Jasmine & Karma** (Suíte de Testes Unitários)
 
-```bash
-ng generate component component-name
-```
+---
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 🚀 Como Executar o Projeto Localmente
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+1. **Clone o repositório:**
+   ```bash
+   git clone <LINK_DO_SEU_REPOSITORIO_GITHUB>
+   cd bob-construtora
